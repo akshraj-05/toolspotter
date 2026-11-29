@@ -18,7 +18,8 @@ COPY toolspotter ./toolspotter
 RUN pip install --no-cache-dir .
 
 # Non-root user (production hygiene).
-RUN useradd --create-home router && chown -R router /app
+# .toolspotter must exist and belong to the user, so that a volume mounted on it is writable.
+RUN useradd --create-home router && mkdir /app/.toolspotter && chown -R router /app
 USER router
 
 EXPOSE 8080
