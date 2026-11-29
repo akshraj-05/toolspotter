@@ -49,6 +49,12 @@ toolspotter serve                                       # starts empty: add tool
 
 Then open the website at http://127.0.0.1:8080/ui/ or the API documentation at http://127.0.0.1:8080/docs (the latter needs an internet connection).
 
+With Docker, no Python needed:
+
+```bash
+docker run -p 127.0.0.1:8080:8080 akshraj05/toolspotter    # starts empty: add tools on the website
+```
+
 To run from source, with a sample catalog:
 
 ```bash
@@ -59,12 +65,7 @@ pip install -e .
 toolspotter serve --catalog tests/data/catalog.json
 ```
 
-With Docker, from the cloned folder:
-
-```bash
-docker build -t toolspotter .
-docker run -p 127.0.0.1:8080:8080 toolspotter           # starts empty: add tools on the website
-```
+To build the Docker image yourself, run `docker build -t toolspotter .` in the cloned folder.
 
 ### Ask for tools
 
