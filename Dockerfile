@@ -15,7 +15,7 @@ WORKDIR /app
 # Install the package first for layer caching, then the source.
 COPY pyproject.toml README.md LICENSE ./
 COPY toolspotter ./toolspotter
-RUN pip install --no-cache-dir ".[api,mcp]"
+RUN pip install --no-cache-dir .
 
 # Non-root user (production hygiene).
 RUN useradd --create-home router && chown -R router /app

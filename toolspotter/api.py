@@ -31,8 +31,6 @@ Non-JSON exception:
 One registry per service instance (single-tenant; multi-tenancy is a
 documented future step). The app can boot pre-loaded via `toolspotter serve
 --catalog file.json` or be fed at runtime through POST /registry.
-
-Requires the `api` extra: pip install .[api]
 """
 
 from __future__ import annotations
@@ -171,13 +169,13 @@ def create_app(
     allowed_hosts: Optional[list[str]] = None,
     mcp_scan: bool = False,
 ):
-    """App factory. Import of FastAPI is deferred so the core package works
-    without the `api` extra installed."""
+    """App factory. Import of FastAPI is deferred so the engine can be
+    imported without loading the web packages."""
     try:
         from fastapi import FastAPI, HTTPException, Query
     except ImportError as exc:  # pragma: no cover
         raise RuntimeError(
-            "FastAPI is not installed — install the service extra: pip install .[api]"
+            "FastAPI is not installed — run: pip install toolspotter"
         ) from exc
 
     history = RequestHistory(store.database_path if store else None)

@@ -5,7 +5,6 @@ whole catalog onboards from one connection: connect, read every page of
 `list_tools`, and convert each tool to our registry schema. Two connections are
 supported: a LOCAL server started as a command (stdio) and a REMOTE server
 reached by URL (Streamable HTTP; safety rules in ``mcp_remote``).
-Requires the `mcp` extra.
 
 What the conversion guarantees
 - **The original tool name is kept** in ``source.name``, so a caller can invoke the
@@ -144,7 +143,7 @@ def _forwarded_env(names: Optional[list[str]]) -> dict[str, str]:
     return {n: os.environ[n] for n in names or []}
 
 
-_SDK_MISSING = 'the MCP SDK is missing or incompatible — run: pip install -e ".[mcp]"'
+_SDK_MISSING = 'the MCP SDK is missing or incompatible — run: pip install toolspotter'
 
 
 async def _collect(read: Any, write: Any) -> tuple[str, list[Any]]:

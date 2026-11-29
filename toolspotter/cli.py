@@ -68,11 +68,11 @@ def _load_startup_catalog(args: argparse.Namespace):
 
 
 def _cmd_serve(args: argparse.Namespace) -> int:
-    """Run the REST service (requires the `api` extra)."""
+    """Run the REST service."""
     try:
         import uvicorn
     except ImportError:
-        print("The service extra is not installed — run: pip install .[api]")
+        print("Uvicorn is not installed — run: pip install toolspotter")
         return 1
     from toolspotter.api import create_app
 

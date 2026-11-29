@@ -11,20 +11,38 @@ requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Akshraj Chavda" }]
+keywords = ["ai-agents", "llm", "mcp", "tool-routing", "tool-selection", "function-calling"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 
-# Core stays deliberately lean: the engine must install fast and run anywhere
-# (CI, offline, resource-constrained hosts). Heavy/optional capabilities live
-# behind provider interfaces and are pulled in via extras.
+# `pip install toolspotter` brings everything the commands need: website, REST and MCP.
 dependencies = [
     "pydantic>=2.5",
     "platformdirs>=4.0",
+    "fastapi>=0.110",                                # website and REST service
+    "uvicorn>=0.29",
+    "mcp>=1.30,<2",                                  # MCP server and importer (mcp 2.x renamed FastMCP: not supported yet)
 ]
 
 [project.optional-dependencies]
-api = ["fastapi>=0.110", "uvicorn>=0.29"]          # REST service — implemented, used
-mcp = ["mcp>=1.30,<2"]                               # MCP server + importer — implemented, used (mcp 2.x renamed FastMCP: not supported yet)
-test = ["pytest>=8", "httpx>=0.27"]                 # run the test suite: pip install -e ".[api,mcp,test]"
+api = []                                             # empty: kept so `toolspotter[api,mcp]` still installs
+mcp = []
+test = ["pytest>=8", "httpx>=0.27"]                 # run the test suite: pip install -e ".[test]"
 keyring = ["keyring>=24"]                           # OS keyring for secrets — used opportunistically if installed; falls back to a 0600 file otherwise (this is the tested path)
+
+[project.urls]
+Homepage = "https://github.com/akshraj-05/toolspotter"
+Documentation = "https://github.com/akshraj-05/toolspotter/blob/main/docs/usage.md"
+Issues = "https://github.com/akshraj-05/toolspotter/issues"
 
 [project.scripts]
 toolspotter = "toolspotter.cli:main"

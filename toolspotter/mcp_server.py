@@ -14,8 +14,6 @@ Run:  toolspotter mcp --catalog catalog.json
 Host config (e.g. Claude Desktop):
     {"mcpServers": {"toolspotter": {"command": "toolspotter",
                                     "args": ["mcp", "--catalog", "/path/catalog.json"]}}}
-
-Requires the `mcp` extra: pip install .[mcp]
 """
 
 from __future__ import annotations
@@ -42,7 +40,7 @@ def create_mcp_server(
     except ImportError as exc:  # pragma: no cover
         raise RuntimeError(
             "The MCP SDK is missing or incompatible. toolspotter supports mcp>=1.30,<2 — "
-            "in the project folder run: pip install -e \".[mcp]\" (mcp 2.x renamed FastMCP and is not supported yet)."
+            "run: pip install toolspotter (mcp 2.x renamed FastMCP and is not supported yet)."
         ) from exc
 
     server = FastMCP(

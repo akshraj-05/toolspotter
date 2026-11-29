@@ -1,0 +1,6 @@
+# The source package carries what the tests read.
+graft tests
+graft eval
+global-exclude *.py[cod]
+prune **/__pycache__
+prune **/.toolspotter

@@ -1,15 +1,15 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
-  <img src="brand/logo.svg" alt="ToolSpotter" width="330">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshraj-05/toolspotter/main/brand/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/akshraj-05/toolspotter/main/brand/logo.svg" alt="ToolSpotter" width="330">
 </picture>
 
 **Find the right tools for an AI agent without sending the entire tool catalog into every prompt.**
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-5b5bf0)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-5b5bf0)](LICENSE)
-[![REST API](https://img.shields.io/badge/API-FastAPI-5b5bf0)](docs/usage.md#manage-tools-over-rest)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-5b5bf0)](https://github.com/akshraj-05/toolspotter/blob/main/pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-5b5bf0)](https://github.com/akshraj-05/toolspotter/blob/main/LICENSE)
+[![REST API](https://img.shields.io/badge/API-FastAPI-5b5bf0)](https://github.com/akshraj-05/toolspotter/blob/main/docs/usage.md#manage-tools-over-rest)
 [![MCP server](https://img.shields.io/badge/MCP-server-5b5bf0)](#use-it-from-an-agent)
 
 <a href="#quick-start">Quick start</a> ·
@@ -20,7 +20,7 @@
 
 </div>
 
-<img src="docs/images/dashboard.png" alt="The ToolSpotter dashboard: tool counts, charts by group and side effect, and request statistics">
+<img src="https://raw.githubusercontent.com/akshraj-05/toolspotter/main/docs/images/dashboard.png" alt="The ToolSpotter dashboard: tool counts, charts by group and side effect, and request statistics">
 
 ## Why ToolSpotter
 
@@ -42,16 +42,24 @@ An agent with many tools has to read every definition before it can act, which c
 You need Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/akshraj-05/toolspotter.git
-cd toolspotter
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[api,mcp]"
-toolspotter serve --catalog tests/data/catalog.json    # a sample catalog; use your own
+pip install toolspotter
+toolspotter serve                                       # starts empty: add tools on the website
 ```
 
 Then open the website at http://127.0.0.1:8080/ui/ or the API documentation at http://127.0.0.1:8080/docs (the latter needs an internet connection).
 
-With Docker:
+To run from source, with a sample catalog:
+
+```bash
+git clone https://github.com/akshraj-05/toolspotter.git
+cd toolspotter
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e .
+toolspotter serve --catalog tests/data/catalog.json
+```
+
+With Docker, from the cloned folder:
 
 ```bash
 docker build -t toolspotter .
@@ -66,7 +74,7 @@ curl -s -X POST http://127.0.0.1:8080/route \
   -d '{"query": "Get the logs and then open an incident"}'
 ```
 
-With the larger catalog in `eval/custom/catalog.json`, the answer includes (shortened):
+With the larger catalog in `eval/custom/catalog.json` (in the repository), the answer includes (shortened):
 
 ```json
 {
@@ -80,7 +88,7 @@ With the larger catalog in `eval/custom/catalog.json`, the answer includes (shor
 
 The full response also holds the selected tool definitions and a trace of the scores. `tokens_saved_pct` is an estimate of the tool-definition tokens saved.
 
-<img src="docs/images/try-it.png" alt="The Try it page: two planned steps and the scores of the best matching tools">
+<img src="https://raw.githubusercontent.com/akshraj-05/toolspotter/main/docs/images/try-it.png" alt="The Try it page: two planned steps and the scores of the best matching tools">
 
 ## Adding tools
 
@@ -90,7 +98,7 @@ Add tools on the website, from a file, from an MCP server or over REST. Every ro
 
 Choose a file under **Add tools**. The preview shows what is new, changed or rejected, and why, before anything is saved.
 
-<img src="docs/images/add-upload.png" alt="Upload preview listing new tools and one rejected tool with the reason">
+<img src="https://raw.githubusercontent.com/akshraj-05/toolspotter/main/docs/images/add-upload.png" alt="Upload preview listing new tools and one rejected tool with the reason">
 
 ```json
 {
@@ -105,7 +113,7 @@ Choose a file under **Add tools**. The preview shows what is new, changed or rej
 }
 ```
 
-`name`, `description` (at least 6 words) and `parameters` are required. Set `side_effects` to `read`, `write` or `destructive` for any tool that changes data. See the [tool format and limits](docs/usage.md#tool-format).
+`name`, `description` (at least 6 words) and `parameters` are required. Set `side_effects` to `read`, `write` or `destructive` for any tool that changes data. See the [tool format and limits](https://github.com/akshraj-05/toolspotter/blob/main/docs/usage.md#tool-format).
 
 From the command line:
 
@@ -118,7 +126,7 @@ toolspotter serve --catalog catalog.json
 
 Enter the server's URL and a token if it needs one, then pick the tools to add. The token is used once and never saved.
 
-<img src="docs/images/add-mcp.png" alt="Result of scanning an MCP server, with a checkbox for each tool">
+<img src="https://raw.githubusercontent.com/akshraj-05/toolspotter/main/docs/images/add-mcp.png" alt="Result of scanning an MCP server, with a checkbox for each tool">
 
 A local MCP server is loaded from the command line:
 
@@ -130,9 +138,9 @@ toolspotter serve --import-mcp "python my_server.py"
 
 Press **New tool**, or select any tool in the list to change or delete it.
 
-<img src="docs/images/add-editor.png" alt="Editor with a tool definition as JSON">
+<img src="https://raw.githubusercontent.com/akshraj-05/toolspotter/main/docs/images/add-editor.png" alt="Editor with a tool definition as JSON">
 
-The same actions are available over [REST](docs/usage.md#manage-tools-over-rest).
+The same actions are available over [REST](https://github.com/akshraj-05/toolspotter/blob/main/docs/usage.md#manage-tools-over-rest).
 
 ## Use it from an agent
 
@@ -182,24 +190,24 @@ Read these with care:
 - On requests that need one tool, local mode is **not clearly better than keyword search**. Its gains are in asking questions, rejecting unrelated requests and planning several steps.
 - The Gemini run used `gemini-3.5-flash-lite` on 2026-11-28: 125 calls, none failed.
 
-[Full results, limits and how to run it](docs/evaluation.md)
+[Full results, limits and how to run it](https://github.com/akshraj-05/toolspotter/blob/main/docs/evaluation.md)
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [Using ToolSpotter](docs/usage.md) | Website, MCP servers, tool format, REST API, Docker, saved data |
-| [Evaluation](docs/evaluation.md) | Results in detail |
-| [Architecture](docs/design/architecture.md) | How the parts fit together |
-| [Engine design](docs/design/engine-design.md) | The rules in each routing step |
-| [Integrations](docs/design/integrations.md) | Calling it from an agent |
+| [Using ToolSpotter](https://github.com/akshraj-05/toolspotter/blob/main/docs/usage.md) | Website, MCP servers, tool format, REST API, Docker, saved data |
+| [Evaluation](https://github.com/akshraj-05/toolspotter/blob/main/docs/evaluation.md) | Results in detail |
+| [Architecture](https://github.com/akshraj-05/toolspotter/blob/main/docs/design/architecture.md) | How the parts fit together |
+| [Engine design](https://github.com/akshraj-05/toolspotter/blob/main/docs/design/engine-design.md) | The rules in each routing step |
+| [Integrations](https://github.com/akshraj-05/toolspotter/blob/main/docs/design/integrations.md) | Calling it from an agent |
 
 ## Contributing
 
 Issues and pull requests are welcome.
 
 ```bash
-pip install -e ".[api,mcp,test]"
+pip install -e ".[test]"
 pytest                                   # runs offline
 python eval/run.py                       # tuning half, with failures listed
 ```
@@ -208,6 +216,6 @@ Add tests with your change. Improve routing with general rules, check them on th
 
 ## License
 
-[MIT](LICENSE) © 2026 Akshraj Chavda.
+[MIT](https://github.com/akshraj-05/toolspotter/blob/main/LICENSE) © 2026 Akshraj Chavda.
 
-The GitHub and Playwright tool definitions in `eval/` belong to their authors and keep their own licences: see [sources](eval/SOURCES.md).
+The GitHub and Playwright tool definitions in `eval/` belong to their authors and keep their own licences: see [sources](https://github.com/akshraj-05/toolspotter/blob/main/eval/SOURCES.md).

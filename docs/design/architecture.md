@@ -51,8 +51,7 @@ JSON file), `validate`, `init`, `config`, `version`.
 
 ## 4. Packaging and configuration
 
-Install from the repository (`pip install -e ".[api,mcp]"`) or build the Docker image. The
-package is not published to PyPI.
+Install from PyPI (`pip install toolspotter`) or build the Docker image.
 
 Settings come from environment variables, then the stored config (`toolspotter init`,
 `config set`, `/setup`), then built-in defaults. The default is fully local and needs no key.

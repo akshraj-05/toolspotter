@@ -1,4 +1,4 @@
-"""MCP server tools (skipped when the optional `mcp` extra is not installed)."""
+"""MCP server tools (skipped when the MCP SDK is not installed)."""
 
 from __future__ import annotations
 
